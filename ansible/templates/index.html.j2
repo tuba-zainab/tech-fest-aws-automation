@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Fest 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            text-align: center;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 65px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .card h2 {
+            color: #1d4ed8;
+            margin-bottom: 15px;
+        }
+
+        .server {
+            color: #15803d;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Tech Fest 2026</h1>
+        <p>Explore Technology, Innovation and Creativity</p>
+    </header>
+
+    <main>
+        <div class="card">
+            <h2>Welcome to Tech Fest</h2>
+            <p>Join us to explore exciting technologies, software projects and innovative ideas.</p>
+        </div>
+
+        <div class="card">
+            <h2>Deployment Information</h2>
+            <p>This website is deployed automatically using Terraform and Ansible on AWS EC2.</p>
+            <p>Server hostname:</p>
+            <p class="server">{{ ansible_hostname }}</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>Tech Fest 2026 | Automated AWS Deployment</p>
+    </footer>
+</body>
+</html>

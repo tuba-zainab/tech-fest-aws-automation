@@ -23,3 +23,14 @@ id_ed25519
 # System files
 .DS_Store
 Thumbs.db
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Private keys
+*.pem
+*.key

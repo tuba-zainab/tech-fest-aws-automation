@@ -1,0 +1,30 @@
+---
+- name: Deploy Tech Fest Website
+  hosts: webservers
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Update package lists and upgrade installed packages
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: dist
+
+    - name: Install Apache web server
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+
+    - name: Deploy Tech Fest webpage
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Start and enable Apache service
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
